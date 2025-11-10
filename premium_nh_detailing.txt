@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DetailHub NH - Premium Auto Detailing Directory</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #1a202c;
+            background: #ffffff;
+        }
+
+        /* Navigation */
+        nav {
+            background: #ffffff;
+            padding: 1.25rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.625rem 1.25rem;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.15);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+        }
+
+        .logo-icon {
+            width: 28px;
+            height: 28px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #ffffff;
+            font-size: 16px;
+        }
+
+        .logo-text {
+            font-size: 1.375rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #475569;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9375rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #10b981;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #10b981;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            padding: 6rem 2rem 5rem;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(16, 185, 129, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(16, 185, 129, 0.03) 0%, transparent 50%);
+        }
+
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .trust-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            color: #059669;
+            padding: 0.625rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            margin-bottom: 2rem;
+            border: 1px solid #a7f3d0;
+        }
+
+        .trust-icon {
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            font-size: 3.75rem;
+            font-weight: 900;
+            color: #0f172a;
+            margin-bottom: 1.25rem;
+            letter-spacing: -0.04em;
+            line-height: 1.05;
+        }
+
+        .hero-highlight {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.375rem;
+            color: #475569;
+            margin-bottom: 2rem;
+            max-width: 760px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: #10b981;
+            display: block;
+            line-height: 1;
+            margin-bottom: 0.375rem;
+        }
+
+        .stat-label {
+            font-size: 0.9375rem;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-primary {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.0625rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+        }
+
+        .cta-primary::after {
+            content: '→';
+            font-size: 1.25rem;
+            transition: transform 0.3s ease;
+        }
+
+        .cta-primary:hover::after {
+            transform: translateX(4px);
+        }
+
+        .cta-secondary {
+            background: transparent;
+            color: #10b981;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.0625rem;
+            border: 2px solid #10b981;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .cta-secondary:hover {
+            background: #10b981;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+        }
+
+        /* County Selection */
+        .county-select-section {
+            padding: 4rem 2rem;
+            background: #ffffff;
+        }
+
+        .section-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 0.75rem;
+            text-align: center;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: #64748b;
+            text-align: center;
+            margin-bottom: 3rem;
+            font-weight: 500;
+        }
+
+        .dropdown-container {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        select, .view-prices-btn {
+            padding: 0.875rem 1.5rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        select {
+            border: 2px solid #e2e8f0;
+            background: white;
+            color: #1a202c;
+            min-width: 240px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        select:hover {
+            border-color: #10b981;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .view-prices-btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+        }
+
+        .view-prices-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+        }
+
+        .map-container {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            margin-bottom: 1.5rem;
+        }
+
+        .map-wrapper {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            min-height: 525px;
+            display: block;
+            border: none;
+        }
+
+        .map-caption {
+            text-align: center;
+            color: #64748b;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            margin-top: 1.25rem;
+        }
+
+        /* County Grid */
+        .county-grid-section {
+            padding: 4rem 2rem;
+            background: linear-gradient(to bottom, #ffffff 0%, #f9fafb 100%);
+        }
+
+        .county-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .county-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.75rem;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #f1f5f9;
+        }
+
+        .county-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            border-color: #10b981;
+        }
+
+        .county-card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .county-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+        }
+
+        .county-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .county-card p {
+            color: #64748b;
+            font-size: 0.9375rem;
+            margin-bottom: 0.75rem;
+            font-weight: 500;
+        }
+
+        .price-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            color: #059669;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.125rem;
+        }
+
+        /* Dealer Network */
+        .dealer-section {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            padding: 5rem 2rem;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dealer-section::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .dealer-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .dealer-badge {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.15);
+            color: #10b981;
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .dealer-section h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .dealer-section p {
+            font-size: 1.125rem;
+            color: #cbd5e1;
+            margin-bottom: 2.5rem;
+            font-weight: 500;
+        }
+
+        /* Email Signup */
+        .email-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(to bottom, #f9fafb 0%, #ffffff 100%);
+        }
+
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            border: 1px solid #f1f5f9;
+        }
+
+        .email-container h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 0.75rem;
+            text-align: center;
+            letter-spacing: -0.02em;
+        }
+
+        .email-container p {
+            color: #64748b;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.0625rem;
+            font-weight: 500;
+        }
+
+        .email-form {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .email-form input {
+            flex: 1;
+            min-width: 250px;
+            padding: 1rem 1.25rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .email-form input:focus {
+            outline: none;
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .email-form button {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+        }
+
+        .email-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+        }
+
+        /* Footer */
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 3rem 2rem;
+            border-top: 1px solid #1e293b;
+        }
+
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-brand {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+        }
+
+        .footer-info {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #cbd5e1;
+            font-weight: 500;
+        }
+
+        .footer-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #10b981;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.75rem;
+            }
+
+            .hero p {
+                font-size: 1.25rem;
+            }
+
+            .hero-stats {
+                gap: 2rem;
+            }
+
+            .stat-number {
+                font-size: 1.875rem;
+            }
+
+            .section-title {
+                font-size: 1.875rem;
+            }
+
+            .dealer-section h2 {
+                font-size: 2rem;
+            }
+
+            .email-form {
+                flex-direction: column;
+            }
+
+            .email-form input {
+                min-width: 100%;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-info {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">D</div>
+                <span class="logo-text">DetailHub NH</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#counties">Counties</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#dealers">For Dealers</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="trust-badge">
+                <span class="trust-icon">✓</span>
+                <span>TRUSTED BY NEW HAMPSHIRE DRIVERS SINCE 2024</span>
+            </div>
+            <h1>New Hampshire's Most <span class="hero-highlight">Comprehensive</span><br>Auto Detailing Price Index</h1>
+            <p>Access real-time pricing data from verified detailing professionals across all 10 counties. Make informed decisions with the state's most trusted pricing directory.</p>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">10</span>
+                    <span class="stat-label">Counties</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">150+</span>
+                    <span class="stat-label">Verified Detailers</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">Daily</span>
+                    <span class="stat-label">Price Updates</span>
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="#counties" class="cta-primary">Browse Counties</a>
+                <a href="#signup" class="cta-secondary">Join Our Mailing List</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- County Selection -->
+    <section id="counties" class="county-select-section">
+        <div class="section-container">
+            <h2 class="section-title">Select Your County</h2>
+            <p class="section-subtitle">Compare verified pricing from local auto detailing professionals</p>
+            
+            <div class="dropdown-container">
+                <select id="countyDropdown">
+                    <option value="">Choose your county...</option>
+                    <option value="belknap">Belknap County</option>
+                    <option value="carroll">Carroll County</option>
+                    <option value="cheshire">Cheshire County</option>
+                    <option value="coos">Coos County</option>
+                    <option value="grafton">Grafton County</option>
+                    <option value="hillsborough">Hillsborough County</option>
+                    <option value="merrimack">Merrimack County</option>
+                    <option value="rockingham">Rockingham County</option>
+                    <option value="strafford">Strafford County</option>
+                    <option value="sullivan">Sullivan County</option>
+                </select>
+                <button class="view-prices-btn" onclick="viewPrices()">View Prices</button>
+            </div>
+
+            <div class="map-container">
+                <div class="map-wrapper">
+                    <iframe src="https://createaclickablemap.com/map.php?id=119369&maplocation=nh&online=true"></iframe>
+                </div>
+                <p class="map-caption">Click a county to view live pricing data</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- County Grid -->
+    <section id="pricing" class="county-grid-section">
+        <div class="section-container">
+            <h2 class="section-title">Average Pricing by County</h2>
+            <p class="section-subtitle">Real-time pricing data from verified detailing professionals</p>
+            
+            <div class="county-grid">
+                <div class="county-card">
+                    <div class="county-card-header">
+                        <div class="county-icon">📍</div>
+                        <h3>Belknap County</h3>
+                    </div>
+                    <p>Interactive pricing by location</p>
+                    <span class="price-tag">Avg. Exterior: $179</span>
+                </div>
+
+                <div class="county-card">
+                    <div class="county-card-header">
+                        <div class="county-icon">📍</div>
+                        <h3>Carroll County</h3>
+                    </div>
+                    <p>Interactive pricing by location</p>
+                    <span class="price-tag">Avg. Exterior: $185</span>
+                </div>
+
+                <div class="county-card">
+                    <div class="county-card-header">
+                        <div class="county-icon">📍</div>
+                        <h3>Cheshire County</h3>
+                    </div>
+                    <p>Interactive pricing by location</p>
+                    <span class="price-tag">Avg. Exterior: $172</span>
+                </div>
+
+                <div class="county-card">
+                    <div class="county-card-header">
+                        <div class="county-icon">📍</div>
+                        <h3>Coos County</h3>
+                    </div>
+                    <p>Interactive pricing by location</p>
+                    <span class="price-tag">Avg. Exterior: $168</span>
+                </div>
+
+                <div class="county-card">
+                    <div class="county-card-header">
+                        <div class="county-icon">📍</div>
+                        <h3>Grafton County</h3>
+                    </div>
+                    <p>Interactive pricing by location</p>
+                    <span class="price-tag">Avg. Exterior: $165</span>
+                </div>
+
+                <div class="county-card">
+                    <div class="county-card-header">
+                        <div class="county-icon">📍</div>
+                        <h3>Hillsborough County</h3>
+                    </div>
+                    <p>Interactive pricing by location</p>
+                    <span class="price-tag">Avg. Exterior: $175</span>
+                </div>
+
+                <div class="county-card">
+                    <div class="county-card-header">
+                        <div class="county-icon">📍</div>
+                        <h3>Merrimack County</h3>
+                    </div>
+                    <p>Interactive pricing by location</p>
+                    <span class="price-tag">Avg. Exterior: $170</span>
+                </div>
+
+                <div class="county-card">
+                    <div class="county-card-header">
+                        <div class="county-icon">📍</div>
+                        <h3>Rockingham County</h3>
+                    </div>
+                    <p>Interactive pricing by location</p>
+                    <span class="price-tag">Avg. Exterior: $158</span>
+                </div>
+
+                <div class="county-card">
+                    <div class="county-card-header">
+                        <div class="county-icon">📍</div>
+                        <h3>Strafford County</h3>
+                    </div>
+                    <p>Interactive pricing by location</p>
+                    <span class="price-tag">Avg. Exterior: $162</span>
+                </div>
+
+                <div class="county-card">
+                    <div class="county-card-header">
+                        <div class="county-icon">📍</div>
+                        <h3>Sullivan County</h3>
+                    </div>
+                    <p>Interactive pricing by location</p>
+                    <span class="price-tag">Avg. Exterior: $155</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dealer Network -->
+    <section id="dealers" class="dealer-section">
+        <div class="dealer-container">
+            <span class="dealer-badge">For Professionals</span>
+            <h2>Join Our Dealer Network</h2>
+            <p>Get featured in the state's most accurate detailing price index</p>
+            <a href="#signup" class="cta-primary">Get Started Today</a>
+        </div>
+    </section>
+
+    <!-- Email Signup -->
+    <section id="signup" class="email-section">
+        <div class="email-container">
+            <h2>Stay Updated</h2>
+            <p>Get the latest pricing insights and detailing tips delivered to your inbox</p>
+            <form class="email-form" onsubmit="handleSubmit(event)">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">DetailHub NH</div>
+            <div class="footer-info">
+                <div class="footer-item">
+                    <span class="footer-icon">✉</span>
+                    <span>contact@detailhubnh.com</span>
+                </div>
+                <div class="footer-item">
+                    <span class="footer-icon">📍</span>
+                    <span>Newton, New Hampshire</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Handle iframe messages for clickable map
+        if (window.addEventListener) {
+            window.addEventListener("message", function(event) {
+                if(event.data.length >= 22) {
+                    if(event.data.substr(0, 22) == "__MM-LOCATION.REDIRECT") {
+                        location = event.data.substr(22);
+                    }
+                }
+            }, false);
+        } else if (window.attachEvent) {
+            window.attachEvent("message", function(event) {
+                if(event.data.length >= 22) {
+                    if(event.data.substr(0, 22) == "__MM-LOCATION.REDIRECT") {
+                        location = event.data.substr(22);
+                    }
+                }
+            }, false);
+        }
+
+        function viewPrices() {
+            const select = document.getElementById('countyDropdown');
+            if (select.value) {
+                document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                alert('Please select a county first');
+            }
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert('Thank you for subscribing! We\'ll keep you updated.');
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
